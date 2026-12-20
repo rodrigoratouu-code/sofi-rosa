@@ -722,118 +722,49 @@
     canvas.setAttribute('aria-hidden', 'true');
     document.body.appendChild(canvas);
 
-    // Cristales de seis brazos. Preparamos las dos texturas una sola vez.
-    function cristal(difuso) {
-        const imagen = document.createElement('canvas');
-        imagen.width = imagen.height = 96;
-        const pincel = imagen.getContext('2d');
-        pincel.translate(48, 48);
-        pincel.lineCap = 'round';
-        pincel.strokeStyle = 'white';
-        pincel.lineWidth = 6;
-        if (difuso) pincel.filter = 'blur(4px)';
-        pincel.beginPath();
-        for (let i = 0; i < 6; i++) {
-            pincel.moveTo(0, 0);
-            pincel.lineTo(0, -29);
-            pincel.moveTo(-9, -23);
-            pincel.lineTo(0, -14);
-            pincel.lineTo(9, -23);
-            pincel.rotate(Math.PI / 3);
-        }
-        pincel.stroke();
-        return imagen;
-    }
-
-    const nitido = cristal(false), suave = cristal(true);
-
-    function particula(difusa) {
-        const imagen = document.createElement('canvas');
-        imagen.width = imagen.height = 96;
-        const p = imagen.getContext('2d');
-        const luz = p.createRadialGradient(48,48,0,48,48,difusa ? 43 : 32);
-        luz.addColorStop(0, 'white');
-        luz.addColorStop(difusa ? 0.25 : 0.72, difusa ? 'rgba(255,255,255,.75)' : 'white');
-        luz.addColorStop(1, 'rgba(255,255,255,0)');
-        p.fillStyle = luz;
-        p.fillRect(0,0,96,96);
-        return imagen;
-    }
-    const punto = particula(false), halo = particula(true);
-    const azar = (min, max) => min + Math.random() * (max - min);
-    let ancho, alto, copos = [];
-
     function ajustar() {
-        const w = innerWidth, h = innerHeight;
-        const escala = Math.min(devicePixelRatio || 1, 2);
-        for (const c of copos) {
-            c.x *= w / ancho;
-            c.y *= h / alto;
-        }
-        ancho = w;
-        alto = h;
-        canvas.width = Math.round(w * escala);
-        canvas.height = Math.round(h * escala);
-        ctx.setTransform(escala, 0, 0, escala, 0, 0);
-        ctx.imageSmoothingQuality = 'high';
-        const cantidad = w < 768 ? 135 : 360;
-        if (cantidad === copos.length) return;
-        copos = Array.from({length: cantidad}, (_, i) => {
-            const z = (i + Math.random()) / cantidad;
-            const cerca = z >= 0.8;
-            const difuso = cerca && Math.random() < 0.48;
-            const redondo = Math.random() < (z < 0.45 ? 0.85 : 0.42);
-            return {
-                x: azar(0, w), y: azar(0, h),
-                diametro: cerca ? azar(8, 15) : z < 0.45 ? azar(1.5, 3.5) : azar(3.5, 7),
-                imagen: redondo ? (difuso ? halo : punto) : (difuso ? suave : nitido),
-                opacidad: azar(0.26, 0.49) + z * 0.35,
-                velocidad: (24 + 195 * z * z) * azar(0.88, 1.12),
-                retraso: azar(0, 0.45), impulso: azar(12, 45) * (0.5 + z),
-                fase: azar(0, 2 * Math.PI), frecuencia: azar(0.65, 1.85),
-                balanceo: azar(9, 28), giro: azar(-0.65, 0.65),
-                angulo: azar(0, Math.PI)
-            };
-        });
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
     }
 
     ajustar();
     window.addEventListener('resize', ajustar);
-    let anterior, reloj = 0;
-    function nevar(t) {
-        const dt = Math.min(0.05, (t - (anterior ?? t)) / 1000);
-        anterior = t;
-        reloj += dt;
-        ctx.clearRect(0, 0, ancho, alto);
-        for (const c of copos) {
-            c.y += c.velocidad * dt;
-            c.fase += c.frecuencia * dt;
-            // La ráfaga atraviesa la pantalla y se apaga antes del siguiente ciclo.
-            const izquierda = Math.floor(reloj / 2) % 2 === 0;
-            const distancia = izquierda ? 1 - c.x / ancho : c.x / ancho;
-            const u = (reloj % 2 - c.retraso - 0.55 * distancia) / 0.95;
-            const pulso = u > 0 && u < 1 ? Math.sin(Math.PI * u) ** 2 : 0;
-            const viento = (izquierda ? -1 : 1) * pulso * c.impulso;
-            c.x += (Math.sin(c.fase) * c.balanceo + viento) * dt;
-            c.angulo += c.giro * dt;
-            if (c.y > alto + 12) {
-                c.y -= alto + 24;
-                c.x = azar(0, ancho);
+
+    const cantidad = window.innerWidth < 768 ? 45 : 120;
+
+    const copos = Array.from({ length: cantidad }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        radio: Math.random() * 2.5 + 0.8,
+        velocidad: Math.random() * 1.2 + 0.4,
+        opacidad: Math.random() * 0.6 + 0.3,
+        angulo: Math.random() * Math.PI * 2
+    }));
+
+    function nevar() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (const copo of copos) {
+            copo.y += copo.velocidad;
+            copo.angulo += 0.012;
+            copo.x += Math.sin(copo.angulo) * 0.5;
+
+            if (copo.y > canvas.height) {
+                copo.y = -5;
+                copo.x = Math.random() * canvas.width;
             }
-            if (c.x < -12) c.x += ancho + 24;
-            if (c.x > ancho + 12) c.x -= ancho + 24;
-            const lado = c.diametro * 1.5;
-            ctx.save();
-            ctx.globalAlpha = c.opacidad;
-            ctx.translate(c.x, c.y);
-            ctx.rotate(c.angulo);
-            ctx.drawImage(c.imagen, -lado / 2, -lado / 2, lado, lado);
-            ctx.restore();
+
+            ctx.beginPath();
+            ctx.arc(copo.x, copo.y, copo.radio, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255,255,255,${copo.opacidad})`;
+            ctx.fill();
         }
+
         requestAnimationFrame(nevar);
     }
-    requestAnimationFrame(nevar);
-})();
+
+    nevar();
+})(); 
 </script>
 </body>
 </html>
