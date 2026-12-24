@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>sofi</title>
+    <meta property="og:title" content="Feliz Cumple Sofi" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://rodrigoratouu-code.github.io/sofi-rosa/" />
+    <meta property="og:image" content="https://rodrigoratouu-code.github.io/sofi-rosa/imagen.webp" />
+    <meta property="og:image:type" content="image/webp" />
+    <meta property="og:image:width" content="434" />
+    <meta property="og:image:height" content="542" />
+    <meta property="og:image:alt" content="Retrato de Sofi" />
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #122f65 0%, #400461 100%);
+            color: #222;
+            padding: 1em;
+            min-height: 100vh;
+        }
+
+        .logo-svg {
+            width: 170px;
+            height: 88px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+        }
+
+        .logo-svg svg {
+            width: 100%;
+            height: auto;
+            animation: latido 2.5s ease-in-out infinite;
+            filter: drop-shadow(0 0 10px rgba(255,255,255,0.5));
+        }
+
+        @keyframes latido {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            background: rgba(255,255,255,0.18);
+            border: 1px solid rgba(255,255,255,0.164);
+            padding: 1em;
+            border-radius: 16px;
+            max-width: 900px;
+            margin: 0 auto 1em;
+            box-shadow: 0 4px 25px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        header > .bombi-link {
+            position: absolute;
+            left: 3%;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            color: #000;
+            font: 600 clamp(9px, 2.6vw, 12px)/1.2 Arial, sans-serif;
+            text-decoration: none;
+        }
+
+        .bombi-link img {
+            width: min(16vw, 76px);
+            height: auto;
+        }
+
+        .bombi-link span {
+            background: transparent;
+            padding: 2px 4px;
+            transition: color 0.2s ease;
+        }
+
+        .bombi-link:is(:hover, :focus-visible) span {
+            color: #ffeb00;
+        }
+
+        header > .social-panel {
+            position: absolute;
+            right: 3%;
+            bottom: 6px;
+            display: grid;
+            grid-auto-flow: column;
+            grid-auto-columns: clamp(24px, 4vw, 40px);
+        }
+
+        .social-link {
+            display: grid;
+            place-items: center;
+            aspect-ratio: 1;
+            color: white;
+            border-radius: 50%;
+            transition: color .2s, background-color .2s;
+        }
+
+        .social-link svg {
+            width: min(70%, 24px);
+            height: auto;
+            fill: currentColor;
+        }
+
+        .social-link:is(:hover, :focus-visible) {
+            color: #ffeb00;
+            background-color: rgba(0,0,0,.24);
+        }
+
+        @media (max-width: 500px) {
+            header > .social-panel { bottom: 1px; }
+        }
+
+        h1 {
+            color: #fff;
+            font-size: 2em;
+            margin: 0.5em 0 0;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        section, .radio-card {
+            padding: 2em 1.5em;
+            margin: 1em auto;
+            border-radius: 12px;
+            max-width: 900px;
+            background: rgba(255,255,255,0.233);
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            border: 1px solid rgba(255,255,255,0.103);
+            box-shadow: 0 4px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        section:hover, .radio-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 30px rgba(0,0,0,0.15);
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5em;
+        }
+
+        .video {
+            position: relative;
+            cursor: pointer;
+            background: rgba(255,255,255,0.116);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .video:hover {
+            transform: scale(1.03);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .video-title {
+            padding: 1em;
+            background: rgba(255,255,255,0.4);
+            text-align: center;
+            font-weight: 600;
+            color: #fff;
+            font-size: 1.1em;
+            min-height: 2.5em;
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+            text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .video img { width: 100%; display: block; }
+
+        .play-button {
+            position: absolute;
+            top: 60%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3em;
+            color: white;
+            text-shadow: 0 0 20px rgba(0,0,0,0.5);
+            opacity: 0.85;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .video:hover .play-button {
+            transform: translate(-50%, -50%) scale(1.1);
+            opacity: 1;
+        }
+
+        .video iframe {
+            width: 100%;
+            min-height: 250px;
+        }
+
+        /* Radio */
+        .radio-card {
+            display: flex;
+            align-items: center;
+            gap: clamp(1.25rem, 3vw, 2rem);
+            padding: 1.5em;
+            color: #fff;
+        }
+
+        .radio-image {
+            display: block;
+            width: clamp(148px, 20vw, 190px);
+            max-width: 100%;
+            height: auto;
+            object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .saludo-navidad {
+            flex: 1 1 0;
+            min-width: 0;
+            max-width: 420px;
+            height: auto;
+            margin: auto;
+            filter: drop-shadow(0 3px 4px rgba(48, 0, 27, 0.45));
+        }
+
+        .radio-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            padding: 0.9em 1.5em;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #02defd, #fe23fe);
+            color: #110c32;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 4px 18px rgba(18, 8, 63, 0.25);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .radio-button:hover {
+            transform: scale(1.03);
+            box-shadow: 0 6px 24px rgba(2,222,253,0.25);
+        }
+
+        .radio-button:focus-visible, .embed-overlay :focus-visible {
+            outline: 3px solid white;
+            outline-offset: 3px;
+        }
+
+        /* Fullscreen overlay */
+        .embed-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            margin: 0;
+            width: 100%;
+            height: 100%;
+            max-width: none;
+            max-height: none;
+            padding: 0;
+            border: 0;
+            background: #0a0a14;
+            flex-direction: column;
+        }
+
+        .embed-overlay[open] { display: flex; }
+        body:has(.embed-overlay[open]) { overflow: hidden; }
+
+        .embed-overlay-bar {
+            display: flex;
+            align-items: center;
+            gap: 1em;
+            padding: 0.7em 1.2em;
+            background: linear-gradient(90deg, #122f65, #400461);
+            border-bottom: 2px solid rgba(2,222,253,0.25);
+            flex-shrink: 0;
+        }
+
+        .embed-bombi {
+            height: clamp(32px, 5vw, 40px);
+            width: auto;
+        }
+
+        .embed-back-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5em;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.25);
+            color: #fff;
+            font-size: 0.95em;
+            font-weight: 700;
+            padding: 0.45em 1.1em;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.15s;
+            white-space: nowrap;
+        }
+
+        .embed-back-btn:hover {
+            background: rgba(2,222,253,0.2);
+            transform: translateX(-3px);
+        }
+
+        .embed-back-btn .arrow { font-size: 1.1em; }
+        
+
+        .embed-overlay-frame {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .embed-overlay-frame iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        .embed-loading {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1em;
+            color: #fff;
+            font-size: 1em;
+            background: rgba(10,10,20,0.85);
+            pointer-events: none;
+            transition: opacity 0.4s;
+        }
+
+        .embed-loading.hidden { opacity: 0; }
+
+        .spinner {
+            width: 44px;
+            height: 44px;
+            border: 4px solid rgba(255,255,255,0.15);
+            border-top-color: #02defd;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        @media (max-width: 768px) {
+            body { padding: 0.5em; }
+            .logo-svg { width: 130px; height: 68px; }
+            h1 { font-size: 1.5em; }
+            section { padding: 1.5em 1em; }
+            .video-grid { grid-template-columns: 1fr; gap: 1em; }
+            .video-title { font-size: 1em; padding: 0.8em; }
+            .play-button { font-size: 2.5em; }
+            .video iframe { min-height: 200px; }
+            .radio-card { flex-direction: column; padding: 1.25em 1em; gap: 1em; }
+            .radio-image { width: min(60vw, 240px); }
+            .saludo-navidad { flex: none; width: min(100%, 340px); }
+            .radio-button { width: min(100%, 280px); }
+            .embed-overlay-bar { padding: 0.7em; gap: 0.5em; flex-wrap: wrap; }
+            .embed-back-btn { font-size: 0.85rem; }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 1.3em; }
+            .logo-svg { width: 110px; height: 57px; }
+            .video-title { font-size: 0.9em; }
+        }
+
+        /* Pino ilustrado en ambos bordes */
+        .radio-card { position: relative; }
+        .pinar {
+            position:absolute; inset:3px -10px; font-size:32px;
+            pointer-events:none; z-index:1;
+        }
+        .pino {
+            position:absolute; top:0; bottom:0; width:1em; overflow:clip; border-radius:.35em;
+            background:linear-gradient(90deg,#103524,#426035,#163825) center/18% 94% no-repeat;
+        }
+        .pino:first-child {left:0}
+        .pino:last-child {right:0;transform:scaleX(-1)}
+        .pino b {
+            position:absolute; left:42%; width: .44em; height: .99em;
+            transform-origin:50% 95%;
+            transform:rotate(var(--g));
+            background:linear-gradient(90deg,transparent 44%,#546331 46%,#254527 56%,transparent 58%);
+        }
+        .pino b::before,.pino b::after {
+            content:""; position:absolute; inset:0 45% 0 0;
+            background:repeating-linear-gradient(45deg,#093e2c 0 1px,var(--verde) 1px 2px,#205839 2px 3px,transparent 3px 3.6px);
+            clip-path:polygon(100% 0,100% 100%,0 75%,8% 29%);
+        }
+        .pino b::after {inset:0 0 0 45%;transform:scaleX(-1)}
+        .pino b:nth-child(3n+1){--g:-31deg;--verde:#67924b;left:28%}
+        .pino b:nth-child(3n+2){--g:24deg;--verde:#95ad60;left:23%}
+        .pino b:nth-child(3n){--g:-6deg;--verde:#4e854a;left:27%}
+        .pino i {position:absolute; left:50%; transform:translate(-50%,-50%) rotate(var(--r,0deg));filter:drop-shadow(0 1px 1px #051e1bbb)}
+        .oro {
+            width:.62em;height:.62em;border-radius:50%;
+            background:radial-gradient(circle at 30% 23%,white 2%,transparent 16%),
+                       radial-gradient(circle at 38% 30%,#fff5a4,#f6bd42 37%,#a65d0c 69%,#ffe593 90%);
+            box-shadow:inset 0 0 0 1px #ffe19299;
+        }
+        .oro::before {content:"";position:absolute;bottom:96%;left:33%;width:34%;height:16%;background:linear-gradient(90deg,#976129,#fff8a2,#b67a23)}
+        .pina {
+            width:.54em;height:.84em;border-radius:48% 48% 55% 55% / 34% 34% 66% 66%;
+            background:radial-gradient(ellipse at 50% 0,#824323 23%,#d89d60 41%,transparent 47%) 0 0/.25em .29em,
+                       radial-gradient(ellipse at 50% 0,#774125 23%,#e0ad74 41%,transparent 47%) .125em .145em/.25em .29em,#462713;
+        }
+        .lazo {width:.98em;height:.9em;background:linear-gradient(90deg,#820721,#fa2938,#a00921);
+            clip-path:polygon(47% 32%,54% 32%,94% 95%,73% 86%,67% 100%,50% 53%,32% 100%,24% 85%,4% 94%)}
+        .nudo {width:.98em;height:.5em;background:linear-gradient(90deg,#9b071d,#ff4142 21%,#860721 39%,#ff343c 48%,#97081e 61%,#ff4142 80%,#99091c);
+            clip-path:polygon(0 13%,12% 0,43% 30%,57% 30%,87% 0,100% 14%,97% 89%,84% 100%,57% 69%,43% 69%,14% 100%,2% 91%)}
+        @media(max-width:768px){
+            .pinar {font-size:21px;inset:3px -7px}
+            .pino b {height:1.55em}
+        }
+        @media(min-width:769px){.pino b:nth-child(6n){display:none}}
+    </style>
+</head>
+<body>
+    <header>
+        <a class="bombi-link" href="https://electriariel.com/" target="_blank" rel="noopener noreferrer">
+            <img src="bombi2.svg" alt="">
+            <span>electriariel.com</span>
+        </a>
+        <div class="logo-svg">
+            <svg viewBox="0 0 384.72552 196.22677"
+               xmlns:xlink="http://www.w3.org/1999/xlink"
+               xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="linearGradient2136">
+                  <stop style="stop-color:#000000;stop-opacity:1;" offset="0"/>
+                  <stop style="stop-color:#000000;stop-opacity:0;" offset="1"/>
+                </linearGradient>
+                <linearGradient id="linearGradient1326">
+                  <stop style="stop-color:#000809;stop-opacity:1;" offset="0"/>
+                  <stop style="stop-color:#000809;stop-opacity:0" offset="1"/>
+                </linearGradient>
+                <linearGradient xlink:href="#linearGradient1326" id="linearGradient2052"
+                   gradientUnits="userSpaceOnUse"
+                   gradientTransform="translate(-72.90916,-317.18586)"
+                   x1="-167.39116" y1="-105.3792" x2="-150.0377" y2="-121.34519"/>
+                <linearGradient xlink:href="#linearGradient2136" id="linearGradient2054"
+                   gradientUnits="userSpaceOnUse"
+                   x1="-350.03433" y1="-425.81268" x2="-311.40842" y2="-438.64847"/>
+                <linearGradient xlink:href="#linearGradient1326" id="linearGradient3"
+                   gradientUnits="userSpaceOnUse"
+                   gradientTransform="translate(-311.59738,-316.14031)"
+                   x1="-167.39116" y1="-105.3792" x2="-150.0377" y2="-121.34519"/>
+                <filter id="filter1" x="-0.073499965" y="-0.055175576" width="1.1469754" height="1.110348">
+                  <feGaussianBlur stdDeviation="3.1744985"/>
+                </filter>
+                <filter id="filter2" x="-0.074609318" y="-0.053832395" width="1.1494796" height="1.1076716">
+                  <feGaussianBlur stdDeviation="3.114532"/>
+                </filter>
+              </defs>
+
+              <!-- P shadow -->
+              <path style="fill:none;stroke:#000000;stroke-width:4.024;filter:url(#filter1)"
+                 d="m 143.38272,10.771264 c -2.18317,0.76999 -3.33947,2.44488 -4.30179,4.40039 l 0.002,81.49414 c 0.001,56.439106 0.10489,81.876516 0.3404,82.744146 1.02796,3.78703 5.27071,5.00654 6.86839,5.33594 2.83356,0.58424 33.27211,0.59429 35.8972,0.0117 3.46781,-0.76956 5.70177,-2.39053 6.71386,-4.86914 1.22665,-3.00433 0.60503,-25.82457 0.91756,-50.09375 14.21234,-0.16806 25.28831,-0.23736 30.44897,-0.99414 8.0705,-1.1835 10.57496,-1.96289 17.36953,-5.4043 49.98558,-25.317486 40.33785,-102.638266 -15.70659,-111.957036 -26.11196,-1.26347 -52.38476,-0.66796 -78.54953,-0.66795 z m 59.09247,39.01758 c 13.72247,0 14.32046,0.0675 18.49636,2.0918 15.28969,7.41171 15.19024,30.45555 -2.56465,36.8125 l -2.56268,0.91797 c -8.68761,-0.26208 -17.44523,0.59168 -26.12182,-0.0449 -0.26443,-0.11033 -0.66679,-0.51117 -0.71795,-0.56055 -0.0373,-2.05654 -0.0448,-38.82572 -0.0448,-38.82572 l 13.51556,-0.39106 z"/>
+
+              <!-- R shadow (right) -->
+              <path style="fill:none;stroke:#000000;stroke-width:4.024;filter:url(#filter2)"
+                 d="m 305.08153,9.4975144 c -4.58621,0.0186 -10.59045,0.0582 -18.56677,0.11133 -17.81466,0.11874 -32.71383,0.34869 -33.33647,0.5156296 -1.42067,0.38087 -4.06141,3.07867 -4.48177,4.57812 -0.6813,2.43022 0.48742,4.55383 6.61212,12.00586 2.0912,2.54439 6.65613,8.10936 10.14317,12.36523 6.26346,7.64445 7.97435,9.42173 10.16664,10.5625 2.7242,1.4176 3.38934,1.45684 24.48443,1.46094 19.19649,0.004 20.25873,0.034 22.30125,0.65625 13.26301,4.04078 21.88169,27.7416 -1.75475,36.52344 l -20.51325,0.21875 c -14.67913,0.15735 -20.86353,0.33371 -21.74764,0.61914 -2.58371,0.83411 -3.65136,2.33281 -12.8467,18.037116 -4.81017,8.21507 -9.07843,15.60059 -9.48585,16.41211 -0.46409,0.9244 -0.74329,2.06032 -0.7473,3.04102 -0.006,1.40938 0.21506,1.89078 2.2184,4.83008 4.0798,5.98586 34.8919,47.96892 36.57406,49.83398 1.84692,2.04774 4.26294,3.54246 6.67669,4.13086 1.18023,0.28771 6.37451,0.35292 19.71117,0.24609 9.95993,-0.0798 18.56048,-0.21583 19.11258,-0.30078 0.46557,-0.0717 5.56748,-2.0534 5.56748,-6.5957 0,-2.92839 2.12111,0.11091 -25.1476,-36.00391 -5.03612,-6.66988 -8.17211,-11.10382 -8.17712,-11.55859 -0.008,-0.7191 0.077,-0.73828 3.38235,-0.73828 6.47585,0 16.17606,-1.78065 21.42682,-3.9336 6.74379,-2.76512 12.26795,-5.94521 16.52835,-9.51562 28.96561,-24.274446 33.04411,-77.693336 -9.93579,-100.289076 -6.64832,-3.4952 -12.19735,-5.31272 -20.19242,-6.61328 -3.21434,-0.5228696 -4.21345,-0.6553296 -17.97208,-0.5996096 z"/>
+
+              <!-- R shadow (left) -->
+              <path style="fill:none;stroke:#000000;stroke-width:4.024;filter:url(#filter2)"
+                 d="m 66.011318,10.543062 c -4.58621,0.0186 -10.59045,0.0582 -18.56677,0.11133 -17.814662,0.11874 -32.713833,0.34869 -33.336473,0.51563 -1.42067,0.38087 -4.06141,3.07867 -4.4817701,4.57812 -0.6813,2.43022 0.4874201,4.55383 6.6121201,12.00586 2.0912,2.54439 6.65613,8.10936 10.14317,12.36523 6.263463,7.64445 7.974353,9.42173 10.166643,10.5625 2.7242,1.4176 3.38934,1.45684 24.48443,1.46094 19.19649,0.004 20.25873,0.034 22.30125,0.65625 13.26301,4.04078 21.881692,27.7416 -1.75475,36.52344 l -20.51325,0.21875 c -14.67913,0.15735 -20.86353,0.33371 -21.74764,0.61914 -2.58371,0.83411 -3.65136,2.33281 -12.846703,18.037118 -4.81017,8.21507 -9.07843,15.60059 -9.48585,16.41211 -0.46409,0.9244 -0.74329,2.06032 -0.7473,3.04102 -0.006,1.40938 0.21506,1.89078 2.2184,4.83008 4.0798,5.98586 34.891903,47.96892 36.574063,49.83398 1.84692,2.04774 4.26294,3.54246 6.67669,4.13086 1.18023,0.28771 6.37451,0.35292 19.71117,0.24609 9.95993,-0.0798 18.56048,-0.21583 19.112582,-0.30078 0.46557,-0.0717 5.56748,-2.0534 5.56748,-6.5957 0,-2.92839 2.12111,0.11091 -25.147602,-36.00391 -5.03612,-6.66988 -8.17211,-11.10382 -8.17712,-11.55859 -0.008,-0.7191 0.077,-0.73828 3.38235,-0.73828 6.47585,0 16.17606,-1.78065 21.42682,-3.9336 6.743792,-2.76512 12.267952,-5.94521 16.528352,-9.51562 28.96561,-24.274448 33.04411,-77.693338 -9.93579,-100.289078 -6.648322,-3.4952 -12.197352,-5.31272 -20.192422,-6.61328 -3.21434,-0.52287 -4.21345,-0.65533 -17.97208,-0.59961 z"/>
+
+              <!-- Fills group -->
+              <g transform="translate(542.96801,535.37529)">
+                <g transform="matrix(1.0016004,0,0,1,1.248703,0)">
+                  <!-- P magenta -->
+                  <path style="fill:#fe23fe;stroke:#000000;stroke-width:0.0999201;"
+                     d="m -400.0293,-525.12305 c -2.17968,0.76999 -3.33414,2.44488 -4.29492,4.40039 l 0.002,81.49414 c 0.001,56.4391 0.10472,81.87651 0.33985,82.74414 1.02632,3.78703 5.26229,5.00654 6.85742,5.33594 2.82903,0.58424 33.21895,0.59429 35.83984,0.0117 3.46227,-0.76956 5.69266,-2.39053 6.70313,-4.86914 1.22469,-3.00433 0.60407,-25.82457 0.9161,-50.09375 14.18963,-0.16806 25.2479,-0.23736 30.40031,-0.99414 8.05761,-1.1835 10.55808,-1.96289 17.34179,-5.4043 49.90571,-25.31748 40.2734,-102.63826 -15.6815,-111.95703 -26.07024,-1.26347 -52.30106,-0.66796 -78.42402,-0.66795 z m 58.99805,39.01758 c 13.70054,0 14.29757,0.0675 18.4668,2.0918 15.26527,7.41171 15.16598,30.45555 -2.56055,36.8125 l -2.55859,0.91797 c -8.67372,-0.26208 -17.41735,0.59168 -26.08008,-0.0449 -0.264,-0.11033 -0.66572,-0.51117 -0.7168,-0.56055 -0.0372,-2.05654 -0.0447,-38.82572 -0.0447,-38.82572 l 13.49397,-0.39106 z"/>
+                  <!-- R cyan (right) -->
+                  <path style="fill:#02defd;stroke:#000000;stroke-width:0.0999201;"
+                     d="m -238.58885,-526.3968 c -4.57888,0.0186 -10.57353,0.0582 -18.53711,0.11133 -17.78619,0.11874 -32.66155,0.34869 -33.2832,0.51563 -1.4184,0.38087 -4.05492,3.07867 -4.47461,4.57812 -0.68021,2.43022 0.48664,4.55383 6.60156,12.00586 2.08786,2.54439 6.64549,8.10936 10.12696,12.36523 6.25345,7.64445 7.96161,9.42173 10.15039,10.5625 2.71985,1.4176 3.38393,1.45684 24.44531,1.46094 19.16582,0.004 20.22636,0.034 22.26562,0.65625 13.24182,4.04078 21.84673,27.7416 -1.75195,36.52344 l -20.48047,0.21875 c -14.65568,0.15735 -20.83019,0.33371 -21.71289,0.61914 -2.57958,0.83411 -3.64553,2.33281 -12.82617,18.03711 -4.80249,8.21507 -9.06393,15.60059 -9.4707,16.41211 -0.46335,0.9244 -0.7421,2.06032 -0.7461,3.04102 -0.006,1.40938 0.21471,1.89078 2.21485,4.83008 4.07328,5.98586 34.83615,47.96892 36.51562,49.83398 1.84397,2.04774 4.25613,3.54246 6.66602,4.13086 1.17835,0.28771 6.36433,0.35292 19.67968,0.24609 9.94401,-0.0798 18.53082,-0.21583 19.08204,-0.30078 0.46483,-0.0717 5.55859,-2.0534 5.55859,-6.5957 0,-2.92839 2.11772,0.11091 -25.10742,-36.00391 -5.02808,-6.66988 -8.15906,-11.10382 -8.16406,-11.55859 -0.008,-0.7191 0.0769,-0.73828 3.37695,-0.73828 6.4655,0 16.15021,-1.78065 21.39258,-3.9336 6.73302,-2.76512 12.24835,-5.94521 16.50195,-9.51562 28.91932,-24.27444 32.99131,-77.69333 -9.91992,-100.28907 -6.6377,-3.4952 -12.17786,-5.31272 -20.16016,-6.61328 -3.2092,-0.52287 -4.20672,-0.65533 -17.94336,-0.59961 z"/>
+                  <!-- R gradient overlay (right) -->
+                  <path style="fill:url(#linearGradient2052);"
+                     d="m -232.04806,-404.88806 -33.5477,-41.69834 -0.0361,-0.0448 c 0.90196,-0.34234 1.87987,-0.3414 2.83134,-0.3861 l 1.03857,-0.0442 4.41525,-0.0931 27.0625,-0.15625 30.45495,34.34705 -2.82299,1.3571 c -4.81245,2.722 -10.1164,4.01248 -15.47901,5.14862 -3.97324,0.74511 -7.98449,1.007 -12.02082,1.01648 -0.71939,-0.17495 -1.89599,0.55354 -1.89599,0.55354 z"/>
+                  <!-- P gradient overlay -->
+                  <path style="fill:url(#linearGradient2054);"
+                     d="m -354.49361,-446.73343 c 9.24259,0.17453 18.94213,0.71617 26.67752,0.26025 5.35864,-1.08454 10.29113,-3.88781 14.21294,-9.34124 l 22.9561,29.06969 c -14.20738,25.65348 -48.1685,19.21894 -63.25763,20.80711 z"/>
+                  <!-- R cyan (left) -->
+                  <path style="fill:#02defd;stroke:#000000;stroke-width:0.0999201;"
+                     d="m -477.27707,-525.35125 c -4.57888,0.0186 -10.57353,0.0582 -18.53711,0.11133 -17.78619,0.11874 -32.66155,0.34869 -33.2832,0.51563 -1.4184,0.38087 -4.05492,3.07867 -4.47461,4.57812 -0.68021,2.43022 0.48664,4.55383 6.60156,12.00586 2.08786,2.54439 6.64549,8.10936 10.12696,12.36523 6.25345,7.64445 7.96161,9.42173 10.15039,10.5625 2.71985,1.4176 3.38393,1.45684 24.44531,1.46094 19.16582,0.004 20.22636,0.034 22.26562,0.65625 13.24182,4.04078 21.84673,27.7416 -1.75195,36.52344 l -20.48047,0.21875 c -14.65568,0.15735 -20.83019,0.33371 -21.71289,0.61914 -2.57958,0.83411 -3.64553,2.33281 -12.82617,18.03711 -4.80249,8.21507 -9.06393,15.60059 -9.4707,16.41211 -0.46335,0.9244 -0.7421,2.06032 -0.7461,3.04102 -0.006,1.40938 0.21471,1.89078 2.21485,4.83008 4.07328,5.98586 34.83615,47.96892 36.51562,49.83398 1.84397,2.04774 4.25613,3.54246 6.66602,4.13086 1.17835,0.28771 6.36433,0.35292 19.67968,0.24609 9.94401,-0.0798 18.53082,-0.21583 19.08204,-0.30078 0.46483,-0.0717 5.55859,-2.0534 5.55859,-6.5957 0,-2.92839 2.11772,0.11091 -25.10742,-36.00391 -5.02808,-6.66988 -8.15906,-11.10382 -8.16406,-11.55859 -0.008,-0.7191 0.0769,-0.73828 3.37695,-0.73828 6.4655,0 16.15021,-1.78065 21.39258,-3.9336 6.73302,-2.76512 12.24835,-5.94521 16.50195,-9.51562 28.91932,-24.27444 32.99131,-77.69333 -9.91992,-100.28907 -6.6377,-3.4952 -12.17786,-5.31272 -20.16016,-6.61328 -3.2092,-0.52287 -4.20672,-0.65533 -17.94336,-0.59961 z"/>
+                  <!-- R gradient overlay (left) -->
+                  <path style="fill:url(#linearGradient3);"
+                     d="m -470.73628,-403.84251 -33.5477,-41.69834 -0.0361,-0.0448 c 0.90196,-0.34234 1.87987,-0.3414 2.83134,-0.3861 l 1.03857,-0.0442 4.41525,-0.0931 27.0625,-0.15625 30.45495,34.34705 -2.82299,1.3571 c -4.81245,2.722 -10.1164,4.01248 -15.47901,5.14862 -3.97324,0.74511 -7.98449,1.007 -12.02082,1.01648 -0.71939,-0.17495 -1.89599,0.55354 -1.89599,0.55354 z"/>
+                </g>
+              </g>
+            </svg>
+        </div>
+        <h1></h1>
+        <aside class="social-panel" aria-label="Redes sociales">
+            <a href="https://wa.me/34617615732" class="social-link" data-label="WhatsApp" aria-label="WhatsApp" title="WhatsApp" target="_blank" rel="nofollow noopener noreferrer">
+                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M12.2 1.63A10.4 10.4 0 0 0 3.2 17.3L1.58 22.7l5.8-1.54A10.4 10.4 0 1 0 12.2 1.63ZM12.2 4.1a7.9 7.9 0 1 1-4.36 14.14l-2.28.61.65-2.16A7.9 7.9 0 0 1 12.2 4.1ZM6.81 9.37c-.3 2.4 2.3 5.4 4.21 6.55 1.54.92 3.44 1.41 4.25 1.23.82-.18 1.81-.95 1.91-1.63.14-.95 0-.95-.23-1.06l-2.14-1.03c-.55-.24-1.08 1.79-1.98 1.3-1.18-.64-2.86-1.93-3.33-2.98-.34-.76 1-1.1.74-1.74L9.3 7.63c-.3-.65-2.2-.15-2.49 1.74Z"/>
+                </svg>
+            </a>
+            <a href="https://www.instagram.com/pintoipunto/?" class="social-link" data-label="Instagram" aria-label="Instagram" title="Instagram" target="_blank" rel="nofollow noopener noreferrer">
+                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M8 2h8q6 0 6 6v8q0 6-6 6H8q-6 0-6-6V8q0-6 6-6ZM8 3.8q-4.2 0-4.2 4.2v8q0 4.2 4.2 4.2h8q4.2 0 4.2-4.2V8q0-4.2-4.2-4.2ZM12 6.86a5.14 5.14 0 1 0 0 10.28 5.14 5.14 0 1 0 0-10.28ZM12 8.66a3.34 3.34 0 1 0 0 6.68 3.34 3.34 0 1 0 0-6.68ZM17.33 5.46a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 1 0 0-2.4Z"/>
+                </svg>
+            </a>
+            <a href="https://github.com/rodrigoratouu-code" class="social-link" data-label="GitHub" aria-label="GitHub" title="GitHub" target="_blank" rel="nofollow noopener noreferrer">
+                <svg width="38" height="38" viewBox="0 0 100 100" role="img" aria-label="Logotipo de Github"> <path fill="currentColor" d="M48.854 0C21.839 0 0 22 0 49.217c0 21.756 13.993 40.172 33.405 46.69 2.427.49 3.316-1.059 3.316-2.362 0-1.141-.08-5.052-.08-9.127-13.59 2.934-16.42-5.867-16.42-5.867-2.184-5.704-5.42-7.17-5.42-7.17-4.448-3.015.324-3.015.324-3.015 4.934.326 7.523 5.052 7.523 5.052 4.367 7.496 11.404 5.378 14.235 4.074.404-3.178 1.699-5.378 3.074-6.6-10.839-1.141-22.243-5.378-22.243-24.283 0-5.378 1.94-9.778 5.014-13.2-.485-1.222-2.184-6.275.486-13.038 0 0 4.125-1.304 13.426 5.052a46.97 46.97 0 0 1 12.214-1.63c4.125 0 8.33.571 12.213 1.63 9.302-6.356 13.427-5.052 13.427-5.052 2.67 6.763.97 11.816.485 13.038 3.155 3.422 5.015 7.822 5.015 13.2 0 18.905-11.404 23.06-22.324 24.283 1.78 1.548 3.316 4.481 3.316 9.126 0 6.6-.08 11.897-.08 13.526 0 1.304.89 2.853 3.316 2.364 19.412-6.52 33.405-24.935 33.405-46.691C97.707 22 75.788 0 48.854 0z"></path> </svg>
+            </a>
+            <a href="https://x.com/RodrigoratoUu" class="social-link" data-label="X" aria-label="X" title="X" target="_blank" rel="nofollow noopener noreferrer">
+                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M13.6821 10.6218L20.2389 3H18.6851L12.9918 9.61788L8.44462 3H3.19995L10.0762 13.0074L3.19995 21H4.7538L10.7661 14.0113L15.5682 21H20.8129L13.6817 10.6218H13.6821ZM11.5538 13.0956L10.8571 12.0991L5.31367 4.16971H7.70028L12.1739 10.5689L12.8706 11.5655L18.6858 19.8835H16.2992L11.5538 13.096V13.0956Z"/>
+                </svg>
+            </a>
+            <a href="https://www.youtube.com/@pintoarielrodrigo" class="social-link" data-label="YouTube" aria-label="YouTube" title="YouTube" target="_blank" rel="nofollow noopener noreferrer">
+                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M20.59 4.46q1.55.42 1.95 1.95c.61 2.3.61 8.28 0 10.59q-.4 1.53-1.95 1.94c-2.3.61-14.88.61-17.18 0Q1.86 18.53 1.46 17c-.61-2.31-.61-8.29 0-10.59q.4-1.53 1.95-1.95c2.3-.61 14.88-.61 17.18 0ZM15.5134 11.7006L9.79789 15.0002V8.40098Z"/>
+                </svg>
+            </a>
+            <a href="https://www.tiktok.com/@pintoypunto" class="social-link" data-label="TikTok" aria-label="TikTok" title="TikTok" target="_blank" rel="nofollow noopener noreferrer">
+                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M16.59 2h-3.44v13.69a2.9 2.9 0 1 1-2-2.78V9.41a6.34 6.34 0 1 0 5.44 6.32V8.69a8.6 8.6 0 0 0 4.74 1.52v-3.4A4.9 4.9 0 0 1 16.59 2Z"/>
+                </svg>
+            </a>
+        </aside>
+    </header>
+
+    <div class="radio-card">
+        <div class="pinar" aria-hidden="true">
+            <span class="pino">
+                <b style="top:calc(0.00% - 0.0px)"></b>
+                <b style="top:calc(1.69% - 0.5px)"></b>
+                <b style="top:calc(3.39% - 1.1px)"></b>
+                <b style="top:calc(5.08% - 1.6px)"></b>
+                <b style="top:calc(6.78% - 2.2px)"></b>
+                <b style="top:calc(8.47% - 2.7px)"></b>
+                <b style="top:calc(10.17% - 3.3px)"></b>
+                <b style="top:calc(11.86% - 3.8px)"></b>
+                <b style="top:calc(13.56% - 4.3px)"></b>
+                <b style="top:calc(15.25% - 4.9px)"></b>
+                <b style="top:calc(16.95% - 5.4px)"></b>
+                <b style="top:calc(18.64% - 6.0px)"></b>
+                <b style="top:calc(20.34% - 6.5px)"></b>
+                <b style="top:calc(22.03% - 7.1px)"></b>
+                <b style="top:calc(23.73% - 7.6px)"></b>
+                <b style="top:calc(25.42% - 8.1px)"></b>
+                <b style="top:calc(27.12% - 8.7px)"></b>
+                <b style="top:calc(28.81% - 9.2px)"></b>
+                <b style="top:calc(30.51% - 9.8px)"></b>
+                <b style="top:calc(32.20% - 10.3px)"></b>
+                <b style="top:calc(33.90% - 10.8px)"></b>
+                <b style="top:calc(35.59% - 11.4px)"></b>
+                <b style="top:calc(37.29% - 11.9px)"></b>
+                <b style="top:calc(38.98% - 12.5px)"></b>
+                <b style="top:calc(40.68% - 13.0px)"></b>
+                <b style="top:calc(42.37% - 13.6px)"></b>
+                <b style="top:calc(44.07% - 14.1px)"></b>
+                <b style="top:calc(45.76% - 14.6px)"></b>
+                <b style="top:calc(47.46% - 15.2px)"></b>
+                <b style="top:calc(49.15% - 15.7px)"></b>
+                <b style="top:calc(50.85% - 16.3px)"></b>
+                <b style="top:calc(52.54% - 16.8px)"></b>
+                <b style="top:calc(54.24% - 17.4px)"></b>
+                <b style="top:calc(55.93% - 17.9px)"></b>
+                <b style="top:calc(57.63% - 18.4px)"></b>
+                <b style="top:calc(59.32% - 19.0px)"></b>
+                <b style="top:calc(61.02% - 19.5px)"></b>
+                <b style="top:calc(62.71% - 20.1px)"></b>
+                <b style="top:calc(64.41% - 20.6px)"></b>
+                <b style="top:calc(66.10% - 21.2px)"></b>
+                <b style="top:calc(67.80% - 21.7px)"></b>
+                <b style="top:calc(69.49% - 22.2px)"></b>
+                <b style="top:calc(71.19% - 22.8px)"></b>
+                <b style="top:calc(72.88% - 23.3px)"></b>
+                <b style="top:calc(74.58% - 23.9px)"></b>
+                <b style="top:calc(76.27% - 24.4px)"></b>
+                <b style="top:calc(77.97% - 24.9px)"></b>
+                <b style="top:calc(79.66% - 25.5px)"></b>
+                <b style="top:calc(81.36% - 26.0px)"></b>
+                <b style="top:calc(83.05% - 26.6px)"></b>
+                <b style="top:calc(84.75% - 27.1px)"></b>
+                <b style="top:calc(86.44% - 27.7px)"></b>
+                <b style="top:calc(88.14% - 28.2px)"></b>
+                <b style="top:calc(89.83% - 28.7px)"></b>
+                <b style="top:calc(91.53% - 29.3px)"></b>
+                <b style="top:calc(93.22% - 29.8px)"></b>
+                <b style="top:calc(94.92% - 30.4px)"></b>
+                <b style="top:calc(96.61% - 30.9px)"></b>
+                <b style="top:calc(98.31% - 31.5px)"></b>
+                <b style="top:calc(100.00% - 32.0px)"></b>
+                <i class="lazo" style="top:11%;--r:-8deg"></i>
+                <i class="nudo" style="top:10%;--r:-8deg"></i>
+                <i class="oro" style="top:28%;--r:14deg"></i>
+                <i class="pina" style="top:44%;--r:-18deg"></i>
+                <i class="oro" style="top:58%;--r:-9deg"></i>
+                <i class="lazo" style="top:76%;--r:10deg"></i>
+                <i class="nudo" style="top:75%;--r:10deg"></i>
+                <i class="pina" style="top:91%;--r:18deg"></i>
+            </span>
+            <span class="pino">
+                <b style="top:calc(0.00% - 0.0px)"></b>
+                <b style="top:calc(1.69% - 0.5px)"></b>
+                <b style="top:calc(3.39% - 1.1px)"></b>
+                <b style="top:calc(5.08% - 1.6px)"></b>
+                <b style="top:calc(6.78% - 2.2px)"></b>
+                <b style="top:calc(8.47% - 2.7px)"></b>
+                <b style="top:calc(10.17% - 3.3px)"></b>
+                <b style="top:calc(11.86% - 3.8px)"></b>
+                <b style="top:calc(13.56% - 4.3px)"></b>
+                <b style="top:calc(15.25% - 4.9px)"></b>
+                <b style="top:calc(16.95% - 5.4px)"></b>
+                <b style="top:calc(18.64% - 6.0px)"></b>
+                <b style="top:calc(20.34% - 6.5px)"></b>
+                <b style="top:calc(22.03% - 7.1px)"></b>
+                <b style="top:calc(23.73% - 7.6px)"></b>
+                <b style="top:calc(25.42% - 8.1px)"></b>
+                <b style="top:calc(27.12% - 8.7px)"></b>
+                <b style="top:calc(28.81% - 9.2px)"></b>
+                <b style="top:calc(30.51% - 9.8px)"></b>
+                <b style="top:calc(32.20% - 10.3px)"></b>
+                <b style="top:calc(33.90% - 10.8px)"></b>
+                <b style="top:calc(35.59% - 11.4px)"></b>
+                <b style="top:calc(37.29% - 11.9px)"></b>
+                <b style="top:calc(38.98% - 12.5px)"></b>
+                <b style="top:calc(40.68% - 13.0px)"></b>
+                <b style="top:calc(42.37% - 13.6px)"></b>
+                <b style="top:calc(44.07% - 14.1px)"></b>
+                <b style="top:calc(45.76% - 14.6px)"></b>
+                <b style="top:calc(47.46% - 15.2px)"></b>
+                <b style="top:calc(49.15% - 15.7px)"></b>
+                <b style="top:calc(50.85% - 16.3px)"></b>
+                <b style="top:calc(52.54% - 16.8px)"></b>
+                <b style="top:calc(54.24% - 17.4px)"></b>
+                <b style="top:calc(55.93% - 17.9px)"></b>
+                <b style="top:calc(57.63% - 18.4px)"></b>
+                <b style="top:calc(59.32% - 19.0px)"></b>
+                <b style="top:calc(61.02% - 19.5px)"></b>
+                <b style="top:calc(62.71% - 20.1px)"></b>
+                <b style="top:calc(64.41% - 20.6px)"></b>
+                <b style="top:calc(66.10% - 21.2px)"></b>
+                <b style="top:calc(67.80% - 21.7px)"></b>
+                <b style="top:calc(69.49% - 22.2px)"></b>
+                <b style="top:calc(71.19% - 22.8px)"></b>
+                <b style="top:calc(72.88% - 23.3px)"></b>
+                <b style="top:calc(74.58% - 23.9px)"></b>
+                <b style="top:calc(76.27% - 24.4px)"></b>
+                <b style="top:calc(77.97% - 24.9px)"></b>
+                <b style="top:calc(79.66% - 25.5px)"></b>
+                <b style="top:calc(81.36% - 26.0px)"></b>
+                <b style="top:calc(83.05% - 26.6px)"></b>
+                <b style="top:calc(84.75% - 27.1px)"></b>
+                <b style="top:calc(86.44% - 27.7px)"></b>
+                <b style="top:calc(88.14% - 28.2px)"></b>
+                <b style="top:calc(89.83% - 28.7px)"></b>
+                <b style="top:calc(91.53% - 29.3px)"></b>
+                <b style="top:calc(93.22% - 29.8px)"></b>
+                <b style="top:calc(94.92% - 30.4px)"></b>
+                <b style="top:calc(96.61% - 30.9px)"></b>
+                <b style="top:calc(98.31% - 31.5px)"></b>
+                <b style="top:calc(100.00% - 32.0px)"></b>
+                <i class="lazo" style="top:11%;--r:-8deg"></i>
+                <i class="nudo" style="top:10%;--r:-8deg"></i>
+                <i class="oro" style="top:28%;--r:14deg"></i>
+                <i class="pina" style="top:44%;--r:-18deg"></i>
+                <i class="oro" style="top:58%;--r:-9deg"></i>
+                <i class="lazo" style="top:76%;--r:10deg"></i>
+                <i class="nudo" style="top:75%;--r:10deg"></i>
+                <i class="pina" style="top:91%;--r:18deg"></i>
+            </span>
+        </div>
+        <img src="imagen.webp" onerror="this.onerror=null;this.src=document.querySelector('meta[property=&quot;og:image&quot;]').content" alt="Retrato de Sofi" class="radio-image"
+             width="434" height="542">
+        <img class="saludo-navidad" src="felinavi.svg" alt="Feliz Navidad" width="581" height="240">
+        <a href="https://rdomiplayer.com/landing/radio/1596/1" class="radio-button">
+            ▶ Escuchar Ahora
+        </a>
+    </div>
+
+    <!-- Overlay pantalla completa -->
+    <dialog class="embed-overlay" id="embedOverlay" aria-label="Alofoke Radio">
+        <div class="embed-overlay-bar">
+            <button class="embed-back-btn" id="embedBackBtn">
+                <span class="arrow">&#8592;</span> Volver al inicio
+            </button>
+            <img class="embed-bombi" src="bombi2.svg" alt="">
+        </div>
+        <div class="embed-overlay-frame" id="embedFrame">
+            <div class="embed-loading" id="embedLoading">
+                <div class="spinner"></div>
+                <span>Cargando...</span>
+            </div>
+        </div>
+    </dialog>
+
+    <section id="videos">
+        <div class="video-grid" id="videoGrid"></div>
+    </section>
+
+    <script>
+        // Radio a pantalla completa. El enlace funciona también sin JavaScript.
+        const listen = document.querySelector('.radio-button');
+        const overlay = document.getElementById('embedOverlay');
+        const backBtn = document.getElementById('embedBackBtn');
+        const frame = document.getElementById('embedFrame');
+        const loading = document.getElementById('embedLoading');
+
+        listen.addEventListener('click', (event) => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+                event.button !== 0 || !overlay.showModal) return;
+
+            event.preventDefault();
+            overlay.showModal();
+            const player = document.createElement('iframe');
+            player.title = 'Alofoke Radio';
+            player.allow = 'autoplay; fullscreen';
+            player.src = listen.href;
+            player.addEventListener('load', () => loading.classList.add('hidden'));
+            frame.appendChild(player);
+        });
+
+        backBtn.addEventListener('click', () => overlay.close());
+        overlay.addEventListener('close', () => {
+            frame.querySelector('iframe')?.remove();
+            loading.classList.remove('hidden');
+            listen.focus({ preventScroll: true });
+        });
+
+        // --- Videos ---
+        const videos = [
+            { id: "VUIgT-E4IS0", title: "Dame Hombro" },
+            { id: "s4vBPBbVHOk", title: "fRANK REYES" },
+            { id: "PgF9el3fnpM", title: "fRANK REYES" },
+            { id: "XfX2w8q8DE0", title: "fRANK REYES" },
+            { id: "3VmoZrxXbmg", title: "flor palida" },
+            { id: "SUgQHe902yQ", title: "flor palida1" },
+            { id: "sJqDmVekMWU", title: "mi diosa humana" },
+            { id: "Gu9dZJnWEnM", title: "mi diosa humana" },
+            { id: "zHhza3EgHe8", title: "frio frio" },
+            { id: "40AJMQob25o", title: "Que dios te bendiga" },
+            { id: "O-jP_fsteGQ", title: "BACHATA MIX DESDE AZUA" },
+            { id: "6ebAijhMC9I", title: "salsa vol 10" },
+            { id: "hrifb978b_4", title: "salsa vol 10" },
+            { id: "Jd7Jey1tQpc", title: "salsa vol 6" },
+            { id: "hrifb978b_4", title: "salsa vol 10" },
+            { id: "sci2ZEA8dpc", title: "salsa vol 16" },
+            { id: "XWUulJPfpuw", title: "prince royce" },
+            { id: "P4AJwRgD3qA", title: "lex bueno" },
+            { id: "i03dcw0vhnk", title: "luis vargas" },
+            { id: "kpMvXwwPLeI", title: "lomina" },
+            { id: "4GEpEz7O-Lw", title: "salsa bachata" },
+            { id: "qkMNue1e7lY", title: "salsa vol 13" },
+            { id: "rclLZUdozeg", title: "salsa vol 14" },
+            { id: "4vjHBf0N0MM", title: "salsa vol 11" },
+            { id: "8xx4zEPsuCM", title: "salsa vol 9" },
+            
+           
+        ];
+
+        const videoGrid = document.getElementById("videoGrid");
+        let currentVideo = null;
+
+        videos.forEach((video) => {
+            const div = document.createElement("div");
+            div.className = "video";
+            div.dataset.id = video.id;
+            div.innerHTML = `
+                <div class="video-title">${video.title}</div>
+                <img src="https://img.youtube.com/vi/${video.id}/hqdefault.jpg" alt="Video preview">
+                <div class="play-button">&#9654;&#65039;</div>
+            `;
+            div.addEventListener("click", () => {
+                if (currentVideo && currentVideo !== div) {
+                    const prev = videos.find(v => v.id === currentVideo.dataset.id);
+                    currentVideo.innerHTML = `
+                        <div class="video-title">${prev.title}</div>
+                        <img src="https://img.youtube.com/vi/${prev.id}/hqdefault.jpg" alt="Video preview">
+                        <div class="play-button">&#9654;&#65039;</div>
+                    `;
+                }
+                div.innerHTML = `
+                    <iframe src="https://www.youtube.com/embed/${video.id}?autoplay=1"
+                        frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                `;
+                currentVideo = div;
+            });
+            videoGrid.appendChild(div);
+        });
+    </script>
+    <!-- ❄️ Nieve navideña sin dependencias -->
+<script>
+(() => {
+    const fecha = new Date();
+    const mes = fecha.getMonth() + 1;
+    const dia = fecha.getDate();
+
+    // Del 1 de diciembre al 15 de enero
+    if (!(mes === 12 || (mes === 1 && dia <= 15))) return;
+
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+
+    Object.assign(canvas.style, {
+        position: 'fixed',
+        inset: '0',
+        width: '100%',
+        height: '100%',
+        pointerEvents: 'none',
+        zIndex: '9999'
+    });
+
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(canvas);
+
+    function ajustar() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+
+    ajustar();
+    window.addEventListener('resize', ajustar);
+
+    const cantidad = window.innerWidth < 768 ? 45 : 120;
+
+    const copos = Array.from({ length: cantidad }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        radio: Math.random() * 2.5 + 0.8,
+        velocidad: Math.random() * 1.2 + 0.4,
+        opacidad: Math.random() * 0.6 + 0.3,
+        angulo: Math.random() * Math.PI * 2
+    }));
+
+    function nevar() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (const copo of copos) {
+            copo.y += copo.velocidad;
+            copo.angulo += 0.012;
+            copo.x += Math.sin(copo.angulo) * 0.5;
+
+            if (copo.y > canvas.height) {
+                copo.y = -5;
+                copo.x = Math.random() * canvas.width;
+            }
+
+            ctx.beginPath();
+            ctx.arc(copo.x, copo.y, copo.radio, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255,255,255,${copo.opacidad})`;
+            ctx.fill();
+        }
+
+        requestAnimationFrame(nevar);
+    }
+
+    nevar();
+})();
+</script>
+</body>
+</html>
